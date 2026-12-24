@@ -1,0 +1,5 @@
+<?= $this->extend('public/layout') ?>
+<?= $this->section('content') ?>
+<section class="page-hero"><div class="container"><a class="back-link" href="<?= church_path('gallery') ?>"><i class="bi bi-arrow-left"></i> All albums</a><span class="eyebrow light d-block mt-4">Church gallery</span><h1><?= esc($album['title']) ?></h1><p><?= esc($album['description'] ?? '') ?></p></div></section>
+<div class="container section-pad"><div class="row g-3 photo-grid"><?php foreach ($images as $photo): ?><div class="col-6 col-md-4"><figure class="gallery-photo"><img src="<?= esc(preg_match('~^https://~i',$photo['image_path']) ? $photo['image_path'] : church_path(ltrim($photo['image_path'],'/'))) ?>" alt="<?= esc($photo['title'] ?? $album['title']) ?>" loading="lazy"><figcaption><?= esc($photo['caption'] ?: ($photo['title'] ?? '')) ?></figcaption></figure></div><?php endforeach ?><?php if (!$images): ?><div class="col-12"><div class="empty-state"><h2>Photos coming soon</h2><p>This album does not have published photos yet.</p></div></div><?php endif ?></div></div>
+<?= $this->endSection() ?>

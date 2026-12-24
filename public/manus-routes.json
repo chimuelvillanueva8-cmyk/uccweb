@@ -1,0 +1,33 @@
+{
+  "routes": [
+    {"path":"/","title":"Home"},
+    {"path":"/announcements","title":"Announcements"},
+    {"path":"/announcements/:slug","title":"Announcement detail"},
+    {"path":"/events","title":"Events"},
+    {"path":"/events/:slug","title":"Event detail"},
+    {"path":"/pastors","title":"Pastors"},
+    {"path":"/pastors/:id","title":"Pastor profile"},
+    {"path":"/officers","title":"Officers"},
+    {"path":"/officers/:id","title":"Officer profile"},
+    {"path":"/locations","title":"Church locations"},
+    {"path":"/locations/:slug","title":"Location detail"},
+    {"path":"/gallery","title":"Photo gallery"},
+    {"path":"/gallery/:slug","title":"Gallery album"},
+    {"path":"/admin/login","title":"Admin login"},
+    {"path":"/admin/forgot-password","title":"Password recovery"},
+    {"path":"/admin/reset-password/:token","title":"Set new password"},
+    {"path":"/admin","title":"Admin dashboard"},
+    {"path":"/admin/content/:type","title":"Manage content"},
+    {"path":"/admin/content/:type/new","title":"Create content"},
+    {"path":"/admin/content/:type/edit/:id","title":"Edit content"},
+    {"path":"/admin/content/gallery/:id/images","title":"Manage gallery photos"},
+    {"path":"/admin/settings","title":"Site settings"},
+    {"path":"/admin/logs","title":"Activity logs"},
+    {"path":"/admin/access/roles","title":"Roles and permissions"},
+    {"path":"/admin/access/roles/new","title":"Create role"},
+    {"path":"/admin/access/roles/:id","title":"Edit role"},
+    {"path":"/admin/access/users","title":"Administrator accounts"},
+    {"path":"/admin/access/users/new","title":"Create administrator"},
+    {"path":"/admin/access/users/:id","title":"Edit administrator"}
+  ]
+}

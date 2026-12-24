@@ -1,0 +1,10 @@
+.git
+.env
+vendor/
+writable/cache/*
+writable/logs/*
+writable/session/*
+writable/debugbar/*
+public/uploads/*
+!public/uploads/.htaccess
+!public/uploads/**/.gitkeep

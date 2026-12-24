@@ -1,0 +1,15 @@
+<?= $this->extend('public/layout') ?>
+<?= $this->section('content') ?>
+<?php
+$title = $record['title'] ?? $record['full_name'] ?? $record['name'] ?? 'Church community';
+$body = $record['body'] ?? $record['description'] ?? $record['bio'] ?? $record['address'] ?? '';
+$image = $record['image_path'] ?? $record['photo_path'] ?? '';
+$position = $record['position'] ?? '';
+?>
+<section class="detail-hero"><div class="container"><a class="back-link" href="<?= church_path(match($table){'announcements'=>'announcements','events'=>'events','pastors'=>'pastors','officers'=>'officers',default=>'locations'}) ?>"><i class="bi bi-arrow-left"></i> Back to <?= esc(match($table){'announcements'=>'news','events'=>'events','pastors'=>'pastors','officers'=>'leadership',default=>'locations'}) ?></a><span class="eyebrow light d-block mt-5"><?= esc($pageTitle) ?></span><h1><?= esc($title) ?></h1><?php if ($position): ?><p><?= esc($position) ?></p><?php endif ?></div></section>
+<article class="container detail-layout"><div class="detail-body"><?php if ($image): ?><img class="detail-image" src="<?= esc(preg_match('~^https://~i',$image) ? $image : church_path(ltrim($image,'/'))) ?>" alt="<?= esc($title) ?>"><?php endif ?>
+<?php if ($table==='announcements' && !empty($record['published_at'])): ?><p class="small-date mb-4"><i class="bi bi-calendar3 me-2"></i><?= esc(date('F j, Y',strtotime($record['published_at']))) ?></p><?php endif ?>
+<?php if ($table==='events'): ?><div class="event-facts"><span><i class="bi bi-calendar-event"></i><?= esc(date('l, F j, Y · g:i A',strtotime($record['starts_at']))) ?></span><?php if (!empty($record['venue'])): ?><span><i class="bi bi-geo-alt"></i><?= esc($record['venue']) ?></span><?php endif ?></div><?php endif ?>
+<div class="prose"><?= nl2br(esc($body)) ?></div>
+<?php if ($table==='church_locations'): ?><div class="location-contact"><?php if (!empty($record['service_times'])): ?><p><strong>Service times</strong><br><?= nl2br(esc($record['service_times'])) ?></p><?php endif ?><?php if (!empty($record['phone'])): ?><p><strong>Phone</strong><br><a href="tel:<?= esc(preg_replace('/[^+0-9]/','',$record['phone'])) ?>"><?= esc($record['phone']) ?></a></p><?php endif ?><?php if (!empty($record['email'])): ?><p><strong>Email</strong><br><a href="mailto:<?= esc($record['email']) ?>"><?= esc($record['email']) ?></a></p><?php endif ?><?php if (!empty($record['map_url']) && str_starts_with($record['map_url'],'https://')): ?><a class="btn btn-evergreen" href="<?= esc($record['map_url']) ?>" target="_blank" rel="noopener noreferrer">Open map <i class="bi bi-box-arrow-up-right ms-2"></i></a><?php endif ?></div><?php endif ?></div><aside class="detail-aside"><span class="aside-icon"><i class="bi bi-heart"></i></span><h2>We're glad you're here.</h2><p>Discover more about our community and the ways to connect.</p><a class="text-link" href="<?= church_path('locations') ?>">Find a church <i class="bi bi-arrow-right"></i></a></aside></article>
+<?= $this->endSection() ?>

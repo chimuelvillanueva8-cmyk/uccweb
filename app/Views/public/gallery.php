@@ -1,0 +1,5 @@
+<?= $this->extend('public/layout') ?>
+<?= $this->section('content') ?>
+<section class="page-hero"><div class="container"><span class="eyebrow light">Moments together</span><h1>Our Gallery</h1><p>Stories of faith, fellowship, and life in community.</p></div></section>
+<div class="container section-pad"><div class="row g-4"><?php foreach ($albums as $album): $cover=$album['cover_image']??''; ?><div class="col-sm-6 col-lg-4"><a class="album-card" href="<?= church_path('gallery/'.$album['slug']) ?>"><?php if ($cover): ?><img src="<?= esc(preg_match('~^https://~i',$cover) ? $cover : church_path(ltrim($cover,'/'))) ?>" alt="" loading="lazy"><?php else: ?><div class="image-placeholder"><i class="bi bi-images"></i></div><?php endif ?><div class="album-overlay"><span>EXPLORE ALBUM</span><h2><?= esc($album['title']) ?></h2><i class="bi bi-arrow-up-right"></i></div></a></div><?php endforeach ?><?php if (!$albums): ?><div class="col-12"><div class="empty-state"><span class="empty-icon"><i class="bi bi-images"></i></span><h2>Moments to come</h2><p>Published photo albums will appear here.</p></div></div><?php endif ?></div></div>
+<?= $this->endSection() ?>
