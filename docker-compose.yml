@@ -10,12 +10,12 @@ services:
       SESSION_COOKIE_SECURE: "true"
       SESSION_COOKIE_SAMESITE: Lax
     ports:
-      - "8080:8080"
+      - "8080:10000"
     volumes:
       - church_uploads:/var/www/html/public/uploads
       - church_writable:/var/www/html/writable
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/"]
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:10000/"]
       interval: 30s
       timeout: 5s
       retries: 3
