@@ -16,6 +16,12 @@
     <link href="<?= church_path('assets/site.css') ?>" rel="stylesheet">
 </head>
 <body>
+<?php
+$currentPath = trim(service('uri')->getPath(), '/');
+$isCurrentSection = static fn (string $section): bool => $section === ''
+    ? $currentPath === ''
+    : $currentPath === $section || str_starts_with($currentPath, $section . '/');
+?>
 <header class="site-header">
     <div class="topline"><div class="container d-flex justify-content-between"><span><i class="bi bi-sun me-2"></i>A place to belong, believe, and serve.</span><a href="<?= church_path('admin/login') ?>">Admin portal <i class="bi bi-arrow-up-right ms-1"></i></a></div></div>
     <nav class="navbar navbar-expand-lg navbar-light">
@@ -26,13 +32,13 @@
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-                    <li class="nav-item"><a class="nav-link" href="<?= church_path('/') ?>">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="<?= church_path('announcements') ?>">Announcements</a></li>
-                    <li class="nav-item"><a class="nav-link" href="<?= church_path('events') ?>">Events</a></li>
-                    <li class="nav-item"><a class="nav-link" href="<?= church_path('pastors') ?>">Our pastors</a></li>
-                    <li class="nav-item"><a class="nav-link" href="<?= church_path('officers') ?>">Leadership</a></li>
-                    <li class="nav-item"><a class="nav-link" href="<?= church_path('gallery') ?>">Gallery</a></li>
-                    <li class="nav-item"><a class="btn btn-evergreen ms-lg-2" href="<?= church_path('locations') ?>">Find a church <i class="bi bi-arrow-right ms-2"></i></a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= church_path('/') ?>" <?= $isCurrentSection('') ? 'aria-current="page"' : '' ?>>Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= church_path('announcements') ?>" <?= $isCurrentSection('announcements') ? 'aria-current="page"' : '' ?>>Announcements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= church_path('events') ?>" <?= $isCurrentSection('events') ? 'aria-current="page"' : '' ?>>Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= church_path('pastors') ?>" <?= $isCurrentSection('pastors') ? 'aria-current="page"' : '' ?>>Our pastors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= church_path('officers') ?>" <?= $isCurrentSection('officers') ? 'aria-current="page"' : '' ?>>Leadership</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= church_path('gallery') ?>" <?= $isCurrentSection('gallery') ? 'aria-current="page"' : '' ?>>Gallery</a></li>
+                    <li class="nav-item"><a class="btn btn-evergreen ms-lg-2<?= $isCurrentSection('locations') ? ' nav-current' : '' ?>" href="<?= church_path('locations') ?>" <?= $isCurrentSection('locations') ? 'aria-current="page"' : '' ?>>Find a church <i class="bi bi-arrow-right ms-2"></i></a></li>
                 </ul>
             </div>
         </div>

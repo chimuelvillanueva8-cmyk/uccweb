@@ -13,3 +13,7 @@
 .empty-state{min-height:293px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .empty-state h2,.empty-state p{position:relative;z-index:1}
 @media(max-width:575px){.empty-state{min-height:220px;padding:50px 16px}}
+.navbar .nav-link[aria-current="page"]{position:relative;color:var(--pine)!important;font-weight:700}
+.navbar .nav-link[aria-current="page"]::after{content:"";position:absolute;left:.62rem;right:.62rem;bottom:.35rem;height:2px;border-radius:999px;background:var(--gold)}
+.navbar .btn.nav-current{box-shadow:0 0 0 3px rgba(181,138,77,.3)}
+@media(max-width:991px){.navbar .nav-link[aria-current="page"]{background:rgba(181,138,77,.12);border-radius:.35rem;padding-left:.75rem!important}.navbar .nav-link[aria-current="page"]::after{left:0;right:auto;top:.4rem;bottom:.4rem;width:3px;height:auto}}
